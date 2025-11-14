@@ -1,26 +1,29 @@
 using UnityEngine;
+using Unity.VisualScripting;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {   private Rigidbody rb;
     private InputSystem inputActions;
     private bool gravityFlipped;
 
+    [SerializeField] private GameObject gameOverMenu;
+    [SerializeField] private GameObject gameFinish;
+
+
     [Header("Movement Settings")]
     public float forwardSpeed = 12f;
     public float gravityStrength = 80f;
 
-
     void Awake()
     {
-        // Initialize the Input Actions class (auto-generated from your InputSystem asset)
         inputActions = new InputSystem();
     }
 
-    void OnEnable() => inputActions.Enable();
-    void OnDisable() => inputActions.Disable();
 
     void Start()
     {
+        
         rb = GetComponent<Rigidbody>();
         Physics.gravity = new Vector3(0, -gravityStrength, 0);
 
@@ -55,4 +58,10 @@ public class PlayerController : MonoBehaviour
 
         Debug.Log(isPaused ? "Game Resumed" : "Game Paused");
     }
+
+
+
+
+    private void OnEnable() => inputActions.Enable();
+    private void OnDisable() => inputActions.Disable();
 }
